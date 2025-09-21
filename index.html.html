@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economics Question Paper - Download Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .youtube-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .youtube-button {
+            display: inline-block;
+            background: #FF0000;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .youtube-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .subject-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+        }
+
+        .subject-card h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .requirement-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .requirement-list h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .requirement-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .requirement-list li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .requirement-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .verification-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .verification-section h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: #667eea;
+        }
+
+        .download-button {
+            width: 100%;
+            padding: 15px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: not-allowed;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .download-button.enabled {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            cursor: pointer;
+        }
+
+        .download-button.enabled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .steps-info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .steps-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .steps-info ol {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .steps-info li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Economics Question Paper</h1>
+            <p>Download Previous Year Question Papers</p>
+        </div>
+
+        <div class="youtube-section">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">🎬 Visit Our YouTube Channel First!</h2>
+            <a href="https://youtube.com/@economicsquestionpaper5750?si=7VtUwa-TWciVWCkW" target="_blank" class="youtube-button">
+                📺 Go to Economics Question Paper Channel
+            </a>
+        </div>
+
+        <div class="steps-info">
+            <h3>📋 How to Download Question Papers</h3>
+            <ol>
+                <li><strong>Visit our YouTube channel</strong> using the button above</li>
+                <li><strong>Find the video</strong> for the subject/paper you want to download</li>
+                <li><strong>Watch the complete video</strong> to understand the paper pattern</li>
+                <li><strong>Like the video</strong> if it was helpful</li>
+                <li><strong>Subscribe to our channel</strong> for more question papers</li>
+                <li><strong>Come back here</strong> and confirm you completed all steps</li>
+                <li><strong>Download your question paper</strong> 🎉</li>
+            </ol>
+        </div>
+
+        <div class="subjects-grid">
+            <div class="subject-card">
+                <h3>📊 Microeconomics</h3>
+                <div class="requirement-list">
+                    <h4>Before downloading, please:</h4>
+                    <ul>
+                        <li>Watch the Microeconomics video on our channel</li>
+                        <li>Like the video</li>
+                        <li>Subscribe to our channel</li>
+                        <li>Ring the notification bell 🔔</li>
+                    </ul>
+                </div>
+                <div class="verification-section">
+                    <h4>✅ Confirm you completed these steps:</h4>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="micro-watched" onchange="checkDownload('micro')">
+                        <label for="micro-watched">I watched the Microeconomics video completely</label>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="micro-liked" onchange="checkDownload('micro')">
+                        <label for="micro-liked">I liked the video 👍</label>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="micro-subscribed" onchange="checkDownload('micro')">
+                        <label for="micro-subscribed">I subscribed to the channel 🔔</label>
+                    </div>
+                </div>
+                <button class="download-button" id="micro-download" onclick="downloadPaper('Microeconomics')">
+                    📥 Download Question Paper
+                </button>
+            </div>
+
+            <div class="subject-card">
+                <h3>💰 Indian Economy</h3>
+                <div class="requirement-list">
+                    <h4>Before downloading, please:</h4>
+                    <ul>
+                        <li>Watch the Indian Economy video on our channel</li>
+                        <li>Like the video</li>
+                        <li>Subscribe to our channel</li>
+                        <li>Ring the notification bell 🔔</li>
+                    </ul>
+                </div>
+                <div class="verification-section">
+                    <h4>✅ Confirm you completed these steps:</h4>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="indian-watched" onchange="checkDownload('indian')">
+                        <label for="indian-watched">I watched the Indian Economy video completely</label>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="indian-liked" onchange="checkDownload('indian')">
+                        <label for="indian-liked">I liked the video 👍</label>
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="indian-subscribed" onchange="checkDownload('indian')">
+                        <label for="indian-subscribed">I subscribed to the channel 🔔</label>
+                    </div>
+                </div>
+                <button class="download-button" id="indian-download" onclick="downloadPaper('Indian Economy')">
+                    📥 Download Question Paper
+                </button>
+            </div>
+
+            <div class="subject-card">
+                <h3>🔢 Mathematics for Economics Analysis-I</h3>
+                <div class="requirement-list">
+                    <h4>📺 Step 1: Watch Our Video First</h4>
+                    <p style="margin: 15px 0; font-weight: bold; color: #e74c3c;">
+                        You must watch our video completely before downloading!
+                    </p>
+                    <a href="https://youtu.be/YDngArWviDM?si=ZZaFj5LlKUJoUV_f" 
+                       target="_blank" 
+                       class="youtube-button" 
+                       onclick="startMathTimer()"
+                       style="display: block; text-align: center; margin: 15px 0;">
+                        ▶️ Watch Mathematics Video Now
+                    </a>
+                </div>
+                
+                <div class="timer-section" id="math-timer-section" style="display: none;">
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 10px; text-align: center; margin: 15px 0;">
+                        <h4 style="color: #856404;">⏰ Please wait while you watch the video...</h4>
+                        <div style="font-size: 2rem; font-weight: bold; color: #e74c3c; margin: 10px 0;">
+                            <span id="math-timer-display">0:15</span>
+                        </div>
+                        <p style="color: #666; font-size: 0.9rem;">
+                            Download will unlock automatically after watching time is complete
+                        </p>
+                        <div style="width: 100%; background: #ddd; border-radius: 20px; margin: 15px 0;">
+                            <div id="math-timer-bar" style="width: 0%; height: 10px; background: #27ae60; border-radius: 20px; transition: width 1s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verification-section" id="math-download-section" style="display: none;">
+                    <h4 style="color: #27ae60;">✅ Video Watched Successfully!</h4>
+                    <p style="margin: 15px 0; color: #666;">
+                        Please confirm that you completed all the following steps:
+                    </p>
+                    
+                    <form id="math-verification-form" style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #2c3e50;">
+                                📧 Your Email Address (Required):
+                            </label>
+                            <input type="email" 
+                                   id="math-email" 
+                                   required 
+                                   placeholder="Enter your email address"
+                                   style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px;">
+                        </div>
+                        
+                        <div style="margin: 15px 0;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #2c3e50;">
+                                📱 Your Name (Required):
+                            </label>
+                            <input type="text" 
+                                   id="math-name" 
+                                   required 
+                                   placeholder="Enter your full name"
+                                   style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px;">
+                        </div>
+
+                        <div style="margin: 20px 0; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <h5 style="margin-bottom: 15px; color: #856404;">✅ Please confirm you completed these actions:</h5>
+                            
+                            <div style="margin: 10px 0;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="math-watched-confirm" required style="margin-right: 10px; transform: scale(1.2);">
+                                    <span>✅ I watched the complete Mathematics video</span>
+                                </label>
+                            </div>
+                            
+                            <div style="margin: 10px 0;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="math-liked-confirm" required style="margin-right: 10px; transform: scale(1.2);">
+                                    <span>👍 I liked the video</span>
+                                </label>
+                            </div>
+                            
+                            <div style="margin: 10px 0;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="math-subscribed-confirm" required style="margin-right: 10px; transform: scale(1.2);">
+                                    <span>🔔 I subscribed to the channel</span>
+                                </label>
+                            </div>
+                            
+                            <div style="margin: 10px 0;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="checkbox" id="math-bell-confirm" required style="margin-right: 10px; transform: scale(1.2);">
+                                    <span>🔔 I clicked the notification bell</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" 
+                                id="math-form-submit-btn"
+                                onclick="handleMathFormSubmission()"
+                                style="width: 100%; padding: 15px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">
+                            ✅ Confirm & Unlock Download
+                        </button>
+                    </form>
+                </div>
+                
+                <button class="download-button" 
+                        id="math-download" 
+                        onclick="downloadPaper('Mathematics for Economics Analysis-I', 'math')"
+                        style="display: none;">
+                    📥 Download Semester 1 Question Paper
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🎉 Thank You!</h2>
+            <p id="modal-message"></p>
+            <p style="margin-top: 20px; color: #666;">
+                <strong>Note:</strong> This is a demo website. In the actual implementation, 
+                you would link to your real PDF files for download.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let mathTimerActive = false;
+        let mathTimerInterval;
+
+        function startMathTimer() {
+            if (mathTimerActive) return; // Prevent multiple timers
+            
+            mathTimerActive = true;
+            let timeLeft = 15; // 15 seconds
+            
+            // Show timer section
+            document.getElementById('math-timer-section').style.display = 'block';
+            
+            mathTimerInterval = setInterval(function() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                const display = minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+                
+                document.getElementById('math-timer-display').textContent = display;
+                
+                // Update progress bar
+                const progress = ((15 - timeLeft) / 15) * 100;
+                document.getElementById('math-timer-bar').style.width = progress + '%';
+                
+                if (timeLeft <= 0) {
+                    clearInterval(mathTimerInterval);
+                    unlockMathDownload();
+                }
+                
+                timeLeft--;
+            }, 1000);
+        }
+
+        function unlockMathDownload() {
+            // Hide timer section
+            document.getElementById('math-timer-section').style.display = 'none';
+            
+            // Show verification form
+            document.getElementById('math-download-section').style.display = 'block';
+        }
+
+        function handleMathFormSubmission() {
+            console.log('Form submission started...');
+            
+            const email = document.getElementById('math-email').value.trim();
+            const name = document.getElementById('math-name').value.trim();
+            const watched = document.getElementById('math-watched-confirm').checked;
+            const liked = document.getElementById('math-liked-confirm').checked;
+            const subscribed = document.getElementById('math-subscribed-confirm').checked;
+            const bell = document.getElementById('math-bell-confirm').checked;
+            
+            console.log('Form data:', { email, name, watched, liked, subscribed, bell });
+            
+            // Validate email
+            if (!email) {
+                alert('❌ Please enter your email address!');
+                document.getElementById('math-email').focus();
+                return;
+            }
+            
+            // Validate name
+            if (!name) {
+                alert('❌ Please enter your name!');
+                document.getElementById('math-name').focus();
+                return;
+            }
+            
+            // Validate checkboxes
+            if (!watched) {
+                alert('❌ Please confirm that you watched the complete video!');
+                return;
+            }
+            
+            if (!liked) {
+                alert('❌ Please confirm that you liked the video!');
+                return;
+            }
+            
+            if (!subscribed) {
+                alert('❌ Please confirm that you subscribed to the channel!');
+                return;
+            }
+            
+            if (!bell) {
+                alert('❌ Please confirm that you clicked the notification bell!');
+                return;
+            }
+            
+            console.log('All validations passed!');
+            
+            // Store student info
+            console.log('Student Info Recorded:', {
+                name: name,
+                email: email,
+                subject: 'Mathematics for Economics Analysis-I',
+                confirmed: { watched, liked, subscribed, bell },
+                timestamp: new Date().toISOString()
+            });
+            
+            // Hide form and show success message
+            document.getElementById('math-download-section').innerHTML = `
+                <div style="background: #d4edda; padding: 25px; border-radius: 15px; text-align: center; margin: 15px 0; border: 3px solid #27ae60; box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);">
+                    <h4 style="color: #155724; margin-bottom: 15px; font-size: 1.3rem;">🎉 Thank You ${name}!</h4>
+                    <p style="color: #155724; margin: 10px 0; font-size: 1.1rem;">
+                        ✅ Your confirmation has been recorded successfully!
+                    </p>
+                    <p style="color: #155724; margin: 10px 0;">
+                        📧 Confirmation sent to: <strong>${email}</strong>
+                    </p>
+                    <p style="color: #155724; margin: 15px 0; font-weight: bold;">
+                        You can now download the question paper! 📚
+                    </p>
+                </div>
+            `;
+            
+            // Show and activate download button
+            const downloadBtn = document.getElementById('math-download');
+            downloadBtn.style.display = 'block';
+            downloadBtn.classList.add('enabled');
+            downloadBtn.disabled = false;
+            downloadBtn.style.cursor = 'pointer';
+            downloadBtn.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+            downloadBtn.style.transform = 'scale(1.05)';
+            downloadBtn.style.boxShadow = '0 8px 25px rgba(39, 174, 96, 0.4)';
+            downloadBtn.style.animation = 'pulse 2s infinite';
+            
+            // Add click handler
+            downloadBtn.onclick = function() {
+                console.log('Download button clicked!');
+                downloadPaper('Mathematics for Economics Analysis-I', 'math');
+            };
+            
+            // Auto-scroll to download button
+            setTimeout(() => {
+                downloadBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+            
+            console.log('Form processing completed!');
+        }
+
+        function checkDownload(subject) {
+            const watched = document.getElementById(subject + '-watched').checked;
+            const liked = document.getElementById(subject + '-liked').checked;
+            const subscribed = document.getElementById(subject + '-subscribed').checked;
+            const downloadBtn = document.getElementById(subject + '-download');
+
+            if (watched && liked && subscribed) {
+                downloadBtn.classList.add('enabled');
+                downloadBtn.disabled = false;
+                downloadBtn.style.cursor = 'pointer';
+            } else {
+                downloadBtn.classList.remove('enabled');
+                downloadBtn.disabled = true;
+                downloadBtn.style.cursor = 'not-allowed';
+            }
+        }
+
+        function downloadPaper(subject, subjectId = null) {
+            console.log('Download function called for:', subject, subjectId);
+            
+            // Handle actual PDF download for Mathematics
+            if (subjectId === 'math') {
+                // Show immediate modal with download options
+                const modal = document.getElementById('downloadModal');
+                const modalMessage = document.getElementById('modal-message');
+                
+                // Your Google Drive file ID and links
+                const fileId = '1p5nHS0YdYT6Q9cDphFZCHurSSK7a8GnF';
+                const directDownload = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                const viewLink = `https://drive.google.com/file/d/${fileId}/view`;
+                
+                modalMessage.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <h3 style="color: #27ae60; margin-bottom: 20px;">🎉 Ready to Download!</h3>
+                        
+                        <p style="margin: 15px 0; font-size: 1.1rem; color: #2c3e50;">
+                            <strong>Mathematics for Economics Analysis-I</strong><br>
+                            Question Paper (Semester 1)
+                        </p>
+                        
+                        <div style="margin: 25px 0;">
+                            <p style="color: #666; margin-bottom: 15px;">Choose your download method:</p>
+                            
+                            <div style="margin: 15px 0;">
+                                <a href="${directDownload}" 
+                                   target="_blank"
+                                   rel="noopener"
+                                   style="display: inline-block; background: #27ae60; color: white; padding: 15px 30px; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 18px; margin: 10px; box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3); transition: all 0.3s ease;"
+                                   onmouseover="this.style.background='#2ecc71'; this.style.transform='translateY(-2px)'"
+                                   onmouseout="this.style.background='#27ae60'; this.style.transform='translateY(0)'"
+                                   onclick="this.innerHTML='📥 Downloading...'; setTimeout(() => this.innerHTML='📥 Direct Download PDF', 3000);">
+                                    📥 Direct Download PDF
+                                </a>
+                            </div>
+                            
+                            <div style="margin: 15px 0;">
+                                <a href="${viewLink}" 
+                                   target="_blank"
+                                   rel="noopener"
+                                   style="display: inline-block; background: #3498db; color: white; padding: 15px 30px; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 18px; margin: 10px; box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3); transition: all 0.3s ease;"
+                                   onmouseover="this.style.background='#5dade2'; this.style.transform='translateY(-2px)'"
+                                   onmouseout="this.style.background='#3498db'; this.style.transform='translateY(0)'">
+                                    👁️ Open in Google Drive
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #27ae60;">
+                            <p style="margin: 0; color: #2d5a2d; font-size: 14px;">
+                                <strong>📱 Mobile users:</strong> Use "Open in Google Drive" option<br>
+                                <strong>💻 Desktop users:</strong> Both options work perfectly<br>
+                                <strong>🔒 If blocked:</strong> Copy the link and paste in new tab
+                            </p>
+                        </div>
+                        
+                        <div style="margin: 20px 0; padding: 15px; background: #f0f8ff; border-radius: 8px;">
+                            <p style="color: #1e40af; margin: 0; font-weight: bold;">
+                                🎉 Thank you for watching, liking, and subscribing!
+                            </p>
+                        </div>
+                        
+                        <div style="margin: 15px 0; font-size: 12px; color: #888;">
+                            <p>Direct download link: <br>
+                            <code style="background: #f5f5f5; padding: 5px; border-radius: 3px; word-break: break-all;">${directDownload}</code></p>
+                        </div>
+                    </div>
+                `;
+                
+                modal.style.display = 'block';
+                
+            } else {
+                // For other subjects (placeholder)
+                const modal = document.getElementById('downloadModal');
+                const modalMessage = document.getElementById('modal-message');
+                
+                modalMessage.innerHTML = `
+                    Great! You can now download the <strong>${subject}</strong> question paper.<br><br>
+                    Thank you for watching, liking, and subscribing to our YouTube channel!<br>
+                    Don't forget to check out more videos for other subjects.
+                `;
+                
+                modal.style.display = 'block';
+            }
+        }
+
+        // Close modal functionality
+        document.getElementsByClassName('close')[0].onclick = function() {
+            document.getElementById('downloadModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('downloadModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.subject-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
